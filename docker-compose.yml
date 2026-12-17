@@ -1,0 +1,15 @@
+services:
+  climate-view:
+    image: morocco-climate-view
+    container_name: morocco-climate-view
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    restart: unless-stopped
